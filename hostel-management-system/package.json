@@ -1,0 +1,19 @@
+{
+  "name": "hostel-management-system",
+  "version": "1.0.0",
+  "description": "Hostel Management System (HMS) - Node.js API + SQLite + React SPA",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "seed": "node --disable-warning=ExperimentalWarning backend/db/seed.js",
+    "reset": "node --disable-warning=ExperimentalWarning backend/db/seed.js --reset",
+    "start": "node --disable-warning=ExperimentalWarning backend/src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test backend/test/api.test.js",
+    "build": "node frontend/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

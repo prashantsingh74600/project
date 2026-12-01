@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: hostel-management-system
+    runtime: node
+    plan: 0.5c-512mb
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: node --disable-warning=ExperimentalWarning backend/db/seed.js && npm start
+    healthCheckPath: /
+    disk:
+      name: hms-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: NODE_ENV
+        value: production
+      - key: HMS_DB
+        value: /var/data/hms.db
+      - key: HMS_JWT_SECRET
+        generateValue: true
