@@ -5,7 +5,7 @@ A full-stack project built from the *Software Engineering and Testing* lab recor
 
 ## Live Display
 
-View the deployed application: [Hostel Management System](https://hostel-management-system-0exr.onrender.com)
+View the deployed application: [Hostel Management System](https://hostel-management-system-0exr.onrender.com/#dashboard)
 
 The free Render service may take about a minute to wake after inactivity. Its demo data can reset after restarts or redeploys.
 
