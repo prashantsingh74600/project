@@ -38,18 +38,21 @@ docker run -p 3000:3000 -e HMS_JWT_SECRET=$(openssl rand -hex 32) -e NODE_ENV=pr
 ```
 (Production cookies are `Secure`, so put it behind HTTPS.)
 
-### Managed Node.js deployment on Render
+### Free Render deployment (demo only)
 
-`render.yaml` configures a native Node.js web service; it does not use Docker or require managing a server. Render builds the frontend, starts the API, and attaches a persistent disk at `/var/data` for SQLite. The Blueprint uses a paid service plan because Render persistent disks are not available on free web services. SQLite is intended to run on one service instance.
+`render.yaml` configures a native Node.js web service on Render's Free plan. It does not use Docker or require managing a server. The SQLite database is stored at `/tmp/hms.db` on the service's ephemeral filesystem.
+
+**Important:** this is suitable only for testing or a disposable demo. Render Free web services spin down after 15 minutes without inbound traffic and lose local files when they spin down, restart, or redeploy. The database and all changes made in the UI can therefore disappear; when the service starts again, the seed command creates a fresh demo database. The service may also take about a minute to wake up. Do not use this configuration for records you need to keep. Render's Free Postgres database is not a drop-in fix for this app: the application currently uses SQLite, and Free Postgres expires after 30 days.
 
 1. Push the repository to GitHub. Ensure `render.yaml`, `package.json`, `backend/`, and `frontend/` are at the repository root.
-2. In Render, choose **New → Blueprint**, connect the GitHub repository, and select the `main` branch.
-3. Review the service and disk configuration in the Blueprint. Confirm the persistent disk is mounted at `/var/data`; the database path is `/var/data/hms.db`.
-4. Apply the Blueprint. Render uses `npm ci && npm run build`, then seeds an empty database and starts the app with `npm start`.
-5. Wait for the first deploy to finish, then open the Render service URL. The service serves both the frontend and API on the same origin; no GitHub Pages or cross-origin API configuration is needed.
-6. Before public use, change the seeded demo account passwords. Render provides HTTPS for its service URL; configure it if you add a custom domain.
+2. Sign in to Render and choose **New → Blueprint**.
+3. Connect the GitHub account that has access to the repository, then select the repository and `main` branch.
+4. Review the Blueprint. It should show one **Free** Node web service and no persistent disk. The app's temporary SQLite path is `/tmp/hms.db`.
+5. Apply the Blueprint and watch the deploy logs. Render runs `npm ci && npm run build`, then seeds a fresh SQLite database and starts the app.
+6. When the service reports **Live**, open its `onrender.com` URL. The frontend and API are served by the same service.
+7. Test the app, keeping in mind that data, password changes, and newly created users can be lost whenever the free service spins down or redeploys.
 
-The database is retained on the persistent disk across deploys and restarts. The seed command is safe to run on subsequent starts: it skips seeding when users already exist.
+Render provides HTTPS on its service URL. For data that must survive, switch to a paid service with a persistent disk or migrate the application from SQLite to a managed database.
 
 ### Troubleshooting
 - `Could not read package.json`: you are one folder too high or low; `cd` into the folder that holds `package.json`.
