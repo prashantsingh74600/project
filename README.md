@@ -3,6 +3,12 @@
 A full-stack project built from the *Software Engineering and Testing* lab record
 (Experiments 1-7: problem statement, SRS, decision table, DFDs, UML class diagram).
 
+## Live Display
+
+View the deployed application: [Hostel Management System](https://hostel-management-system-0exr.onrender.com)
+
+The free Render service may take about a minute to wake after inactivity. Its demo data can reset after restarts or redeploys.
+
 | Layer    | Tech                                                  | Where |
 |----------|-------------------------------------------------------|-------|
 | Frontend | React 19 SPA, bundled with esbuild                    | `frontend/` |
