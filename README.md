@@ -48,7 +48,7 @@ docker run -p 3000:3000 -e HMS_JWT_SECRET=$(openssl rand -hex 32) -e NODE_ENV=pr
 2. Sign in to Render and choose **New → Blueprint**.
 3. Connect the GitHub account that has access to the repository, then select the repository and `main` branch.
 4. Review the Blueprint. It should show one **Free** Node web service and no persistent disk. The app's temporary SQLite path is `/tmp/hms.db`.
-5. Apply the Blueprint and watch the deploy logs. Render runs `npm ci && npm run build`, then seeds a fresh SQLite database and starts the app.
+5. Apply the Blueprint and watch the deploy logs. Render runs `npm ci --include=dev && npm run build` so the frontend bundler (`esbuild`, a development dependency) is installed even though `NODE_ENV=production`, then seeds a fresh SQLite database and starts the app.
 6. When the service reports **Live**, open its `onrender.com` URL. The frontend and API are served by the same service.
 7. Test the app, keeping in mind that data, password changes, and newly created users can be lost whenever the free service spins down or redeploys.
 
